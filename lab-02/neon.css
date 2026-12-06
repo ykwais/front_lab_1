@@ -1,0 +1,134 @@
+/* Цвета светлой темы оставлены для переключателя в шапке. */
+:root {
+  --surface: #ffffff;
+  --bg: #f3f6fa;
+  --text: #151d2a;
+  --muted: #566476;
+  --line: #dce5ea;
+  --accent: #087c80;
+  --soft: #e0f5f2;
+  --shadow: 0 12px 35px #0a26300d;
+}
+
+body.dark {
+  color-scheme: dark;
+  --surface: #10121b;
+  --bg: #05060a;
+  --text: #f0f6f6;
+  --muted: #9baab4;
+  --line: #29363d;
+  --accent: #65ffe0;
+  --soft: #132c2c;
+  --shadow: 0 14px 42px #0008;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, #102c2c 0%, transparent 36%),
+    radial-gradient(ellipse at 100% 15%, #24113b 0%, transparent 35%);
+  background-attachment: fixed;
+}
+
+.topbar {
+  border-bottom-color: var(--line);
+}
+
+body.dark .topbar {
+  background: #090b11ed;
+}
+
+.brand-mark {
+  color: #071512;
+  background: #65ffe0;
+  box-shadow: 0 0 20px #65ffe055;
+}
+
+.eyebrow {
+  letter-spacing: 0.2em;
+}
+
+body.dark h1 {
+  text-shadow: 0 0 32px #65ffe022;
+}
+
+.primary {
+  background: #65ffe0;
+  color: #071512;
+  box-shadow: 0 0 22px #65ffe037;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.primary:hover {
+  background: #a2ffec;
+  box-shadow: 0 0 30px #65ffe066;
+  transform: translateY(-1px);
+}
+
+.card {
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+body.dark .card:hover {
+  border-color: #547b77;
+  box-shadow:
+    0 12px 38px #0008,
+    0 0 20px #65ffe00d;
+}
+
+body.dark .card-type {
+  color: #ca9aff;
+}
+
+.bar {
+  background: linear-gradient(180deg, #67ffe0, #8177ff);
+  box-shadow: 0 0 14px #65ffe055;
+}
+
+.empty {
+  border-color: var(--line);
+}
+
+body.dark .empty {
+  background: #10121bd9;
+}
+
+.empty-icon {
+  color: var(--accent);
+  background: var(--soft);
+}
+
+body.dark .modal {
+  border: 1px solid #405452;
+  box-shadow:
+    0 25px 80px #000b,
+    0 0 35px #65ffe018;
+}
+
+body.dark .toast {
+  background: #172622;
+  border: 1px solid #65ffe077;
+}
+
+.error {
+  color: #eb4661 !important;
+}
+
+body.dark .error {
+  color: #ff8a9f !important;
+}
+
+input[type='checkbox'] {
+  accent-color: #36bfa6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
