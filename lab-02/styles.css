@@ -248,7 +248,9 @@ h3 {
 .counter-value {
   font-size: 40px;
   font-weight: 750;
+  line-height: 1.15;
   margin: 5px 0 12px;
+  overflow-wrap: anywhere;
 }
 .counter-buttons button {
   min-width: 44px;
