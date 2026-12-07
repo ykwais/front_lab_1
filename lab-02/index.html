@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Мой дашборд</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./neon.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#main"><span class="brand-mark">▦</span> Мой дашборд</a
+        ><button id="theme" class="icon-button" type="button" aria-label="Переключить тему">
+          ☾
+        </button>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">ВАШЕ ПРОСТРАНСТВО</p>
+          <h1>Всё важное — на виду</h1>
+          <p class="subtitle">Соберите дашборд под свои задачи и настройте его как удобно.</p>
+        </div>
+        <button id="add" class="primary" type="button">＋ Добавить виджет</button>
+      </div>
+      <div class="section-heading">
+        <div>
+          <h2>Мои виджеты</h2>
+          <p id="count" class="muted" aria-live="polite"></p>
+        </div>
+        <button id="reset" class="text-button" type="button">Сбросить дашборд</button>
+      </div>
+      <div id="grid" class="grid"></div>
+      <section id="empty" class="empty">
+        <div class="empty-icon">▦</div>
+        <h3>Здесь пока пусто</h3>
+        <p>Добавьте первый виджет, чтобы начать собирать свой дашборд.</p>
+        <button id="empty-add" class="primary" type="button">＋ Добавить виджет</button>
+      </section>
+    </main>
+    <div id="overlay" class="overlay" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div id="modal-content"></div>
+      </section>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
