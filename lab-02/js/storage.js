@@ -56,15 +56,12 @@ export function load() {
       new Set(data.widgets.map((w) => w.id)).size !== data.widgets.length
     )
       return emptyState();
-    // После обновления оформления один раз включаем новую тёмную тему.
-    // Дальше выбор пользователя сохраняется обычным образом.
     if (!localStorage.getItem('frontend-lab-neon-theme')) {
       data.theme = 'dark';
       try {
         localStorage.setItem(KEY, JSON.stringify(data));
         localStorage.setItem('frontend-lab-neon-theme', '1');
       } catch {
-        /* Состояние остаётся доступным до перезагрузки страницы. */
       }
     }
     return data;
