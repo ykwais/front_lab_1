@@ -327,7 +327,6 @@ function move(source, target, after) {
   update();
 }
 
-// Функции отображения зависят от DOM, поэтому хранятся отдельно от данных типов.
 const widgetRenderers = {
   note: noteBody,
   counter: counterBody,
