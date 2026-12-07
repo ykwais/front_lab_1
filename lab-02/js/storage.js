@@ -1,12 +1,14 @@
+import { getWidgetType } from './widget-types.js';
+
 const KEY = 'frontend-lab-dashboard';
 export const emptyState = () => ({ version: 1, theme: 'dark', widgets: [] });
-const types = ['note', 'counter', 'tasks', 'chart'];
 function validWidget(w) {
   if (
     !w ||
     typeof w.id !== 'string' ||
     !w.id ||
-    !types.includes(w.type) ||
+    typeof w.type !== 'string' ||
+    !getWidgetType(w.type) ||
     typeof w.title !== 'string' ||
     !w.title.trim() ||
     typeof w.collapsed !== 'boolean' ||
@@ -14,26 +16,7 @@ function validWidget(w) {
     typeof w.data !== 'object'
   )
     return false;
-  if (w.type === 'note') return typeof w.data.text === 'string';
-  if (w.type === 'counter')
-    return Number.isFinite(w.data.value) && Number.isFinite(w.data.step) && w.data.step > 0;
-  if (w.type === 'tasks')
-    return (
-      Array.isArray(w.data.items) &&
-      w.data.items.every(
-        (t) =>
-          t &&
-          typeof t.id === 'string' &&
-          typeof t.text === 'string' &&
-          typeof t.done === 'boolean',
-      )
-    );
-  return (
-    Array.isArray(w.data.values) &&
-    w.data.values.length > 0 &&
-    w.data.values.length <= 20 &&
-    w.data.values.every((n) => Number.isFinite(n) && n >= 0)
-  );
+  return getWidgetType(w.type).validateData(w.data);
 }
 export function load() {
   try {

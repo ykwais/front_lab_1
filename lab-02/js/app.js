@@ -1,14 +1,13 @@
 import { load, save } from './storage.js';
 import { openModal, closeModal, toast } from './ui.js';
 import { setupDrag } from './drag.js';
+import { widgetTypes } from './widget-types.js';
+import { createId, createWidget } from './widget-factory.js';
 
 let state = load();
 const grid = document.querySelector('#grid'),
   count = document.querySelector('#count');
-const types = { note: 'Заметка', counter: 'Счётчик', tasks: 'Список задач', chart: 'График' };
 const loads = new Map();
-const id = () =>
-  globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const el = (tag, className, text) => {
   const n = document.createElement(tag);
   if (className) n.className = className;
@@ -50,8 +49,8 @@ function addModal() {
     typeLabel.htmlFor = 'new-type';
     const select = el('select');
     select.id = 'new-type';
-    for (const [value, name] of Object.entries(types)) {
-      const o = el('option', '', name);
+    for (const [value, definition] of Object.entries(widgetTypes)) {
+      const o = el('option', '', definition.label);
       o.value = value;
       select.append(o);
     }
@@ -80,13 +79,7 @@ function addModal() {
         return;
       }
       const type = select.value;
-      const data = {
-        note: { text: '' },
-        counter: { value: 0, step: 1 },
-        tasks: { items: [] },
-        chart: { values: [3, 6, 4, 8, 5] },
-      }[type];
-      const w = { id: id(), type, title, collapsed: false, data };
+      const w = createWidget(type, title);
       state.widgets.push(w);
       closeModal();
       if (type === 'chart') loadChart(w.id);
@@ -244,7 +237,7 @@ function tasksBody(w, body) {
       toast('Введите текст задачи');
       return;
     }
-    change(w, () => w.data.items.push({ id: id(), text, done: false }));
+    change(w, () => w.data.items.push({ id: createId(), text, done: false }));
   });
   body.append(form);
   const list = el('ul', 'tasks');
@@ -333,6 +326,15 @@ function move(source, target, after) {
   state.widgets.splice(to + (after ? 1 : 0), 0, item);
   update();
 }
+
+// Функции отображения зависят от DOM, поэтому хранятся отдельно от данных типов.
+const widgetRenderers = {
+  note: noteBody,
+  counter: counterBody,
+  tasks: tasksBody,
+  chart: chartBody,
+};
+
 setupDrag(grid, move);
 function render() {
   document.body.classList.toggle('dark', state.theme === 'dark');
@@ -348,7 +350,7 @@ function render() {
   state.widgets.forEach((w, index) => {
     const card = el('article', 'card');
     card.dataset.id = w.id;
-    const type = el('p', 'card-type', types[w.type].toUpperCase());
+    const type = el('p', 'card-type', widgetTypes[w.type].label.toUpperCase());
     const head = el('div', 'card-head');
     const handle = el('span', 'icon-button handle', '⠿');
     handle.draggable = true;
@@ -381,10 +383,7 @@ function render() {
     card.append(type, head);
     if (!w.collapsed) {
       const body = el('div', 'card-body');
-      ({ note: noteBody, counter: counterBody, tasks: tasksBody, chart: chartBody })[w.type](
-        w,
-        body,
-      );
+      widgetRenderers[w.type](w, body);
       card.append(body);
     }
     grid.append(card);
