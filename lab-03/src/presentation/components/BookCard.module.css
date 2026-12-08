@@ -1,0 +1,19 @@
+.card {
+  border: 1px solid #d4c8b6;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: white;
+}
+.cover {
+  min-height: 9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  background: #e8dfd0;
+  color: #493f36;
+}
+.card h2 {
+  font-size: 1.1rem;
+}
