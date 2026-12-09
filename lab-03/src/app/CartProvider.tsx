@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useReducer } from 'react';
 import type { ReactNode } from 'react';
-import { changeQuantity } from '../domain/cart';
+import { CartService } from '../application/services/CartService';
 import type { CartLine } from '../domain/models';
 import { LocalCartRepository } from '../infrastructure/storage/localStorage';
 import { books } from './catalog';
@@ -8,6 +8,8 @@ import { books } from './catalog';
 interface CartContextValue {
   cart: CartLine[];
   add: (productId: string, quantity: number) => boolean;
+  setQuantity: (productId: string, quantity: number) => void;
+  remove: (productId: string) => void;
   error: string;
 }
 
@@ -42,9 +44,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
         });
         return false;
       }
-      const next = changeQuantity(state.cart, productId, total, books);
       try {
-        new LocalCartRepository(window.localStorage).write(next);
+        const service = new CartService(
+          new LocalCartRepository(window.localStorage),
+          books,
+        );
+        const next = service.setQuantity(state.cart, productId, total);
         dispatch({ cart: next, error: '' });
         return true;
       } catch {
@@ -58,8 +63,48 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [state.cart],
   );
 
+  const setQuantity = useCallback(
+    (productId: string, quantity: number) => {
+      try {
+        const service = new CartService(
+          new LocalCartRepository(window.localStorage),
+          books,
+        );
+        const next = service.setQuantity(state.cart, productId, quantity);
+        dispatch({ cart: next, error: '' });
+      } catch {
+        dispatch({
+          cart: state.cart,
+          error: 'Не удалось сохранить корзину в браузере.',
+        });
+      }
+    },
+    [state.cart],
+  );
+
+  const remove = useCallback(
+    (productId: string) => {
+      try {
+        const service = new CartService(
+          new LocalCartRepository(window.localStorage),
+          books,
+        );
+        const next = service.remove(state.cart, productId);
+        dispatch({ cart: next, error: '' });
+      } catch {
+        dispatch({
+          cart: state.cart,
+          error: 'Не удалось сохранить корзину в браузере.',
+        });
+      }
+    },
+    [state.cart],
+  );
+
   return (
-    <CartContext.Provider value={{ cart: state.cart, add, error: state.error }}>
+    <CartContext.Provider
+      value={{ cart: state.cart, add, setQuantity, remove, error: state.error }}
+    >
       {children}
     </CartContext.Provider>
   );

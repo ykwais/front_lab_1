@@ -1,0 +1,12 @@
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #d4c8b6;
+  padding: 1rem 0;
+}
+
+.item h2 {
+  font-size: 1.2rem;
+}
