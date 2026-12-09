@@ -44,9 +44,13 @@ export function CartPage() {
             {!totals.canCheckout && (
               <p>Удалите недоступные книги, чтобы продолжить.</p>
             )}
-            <button type="button" disabled>
-              Оформить заказ
-            </button>
+            {totals.canCheckout ? (
+              <Link to="/checkout">Оформить заказ</Link>
+            ) : (
+              <button type="button" disabled>
+                Оформить заказ
+              </button>
+            )}
           </section>
         </>
       )}

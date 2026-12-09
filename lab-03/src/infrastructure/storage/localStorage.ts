@@ -69,9 +69,9 @@ function readArray<T>(
   key: string,
   guard: (value: unknown) => value is T,
 ): T[] {
+  const raw = storage.getItem(key);
+  if (raw === null) return [];
   try {
-    const raw = storage.getItem(key);
-    if (raw === null) return [];
     const parsed: unknown = JSON.parse(raw);
     return Array.isArray(parsed) && parsed.every(guard) ? parsed : [];
   } catch {

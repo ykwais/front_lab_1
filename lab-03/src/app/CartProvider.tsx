@@ -10,6 +10,7 @@ interface CartContextValue {
   add: (productId: string, quantity: number) => boolean;
   setQuantity: (productId: string, quantity: number) => void;
   remove: (productId: string) => void;
+  clearAfterCheckout: () => void;
   error: string;
 }
 
@@ -101,9 +102,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [state.cart],
   );
 
+  const clearAfterCheckout = useCallback(() => {
+    dispatch({ cart: [], error: '' });
+  }, []);
+
   return (
     <CartContext.Provider
-      value={{ cart: state.cart, add, setQuantity, remove, error: state.error }}
+      value={{
+        cart: state.cart,
+        add,
+        setQuantity,
+        remove,
+        clearAfterCheckout,
+        error: state.error,
+      }}
     >
       {children}
     </CartContext.Provider>

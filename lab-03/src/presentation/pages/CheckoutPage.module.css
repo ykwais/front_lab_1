@@ -1,0 +1,11 @@
+.form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 32rem;
+}
+
+.form input,
+.form textarea,
+.form button {
+  font: inherit;
+}
