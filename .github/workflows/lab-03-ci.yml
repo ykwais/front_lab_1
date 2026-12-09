@@ -1,0 +1,59 @@
+name: Lab 03 CI
+
+on:
+  push:
+    paths:
+      - 'lab-03/**'
+      - '.github/workflows/lab-03-ci.yml'
+  pull_request:
+    paths:
+      - 'lab-03/**'
+      - '.github/workflows/lab-03-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab-03
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: lab-03/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Build container image
+        run: docker build -t polka-ci .
+      - name: Check container routes
+        shell: bash
+        run: |
+          temp_dir=$(mktemp -d)
+          trap 'docker rm -f polka-ci; rm -rf "$temp_dir"' EXIT
+          docker run -d --name polka-ci -p 127.0.0.1:8080:80 polka-ci
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8080/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8080/ > "$temp_dir/index.html"
+          curl --fail --silent http://127.0.0.1:8080/product/nope > "$temp_dir/product.html"
+          curl --fail --silent http://127.0.0.1:8080/order/nope > "$temp_dir/order.html"
+          cmp "$temp_dir/index.html" "$temp_dir/product.html"
+          cmp "$temp_dir/index.html" "$temp_dir/order.html"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/assets/missing.js)" = 404

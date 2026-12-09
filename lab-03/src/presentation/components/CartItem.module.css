@@ -1,0 +1,15 @@
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid #293b42;
+  border-radius: 1rem;
+  background: #10121b;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.item h2 {
+  font-size: 1.2rem;
+}
