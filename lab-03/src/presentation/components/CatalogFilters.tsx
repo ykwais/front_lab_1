@@ -1,4 +1,5 @@
 import type { CatalogFilters, Sort } from '../../domain/catalog';
+import { useState } from 'react';
 
 interface Props {
   filters: CatalogFilters;
@@ -7,9 +8,43 @@ interface Props {
 }
 
 function priceInput(value: string): number | undefined {
+  value = value.replace(',', '.');
   if (!value || !/^\d+(?:\.\d{1,2})?$/.test(value)) return undefined;
   const result = Math.round(Number(value) * 100);
   return Number.isSafeInteger(result) ? result : undefined;
+}
+
+function PriceField({
+  id,
+  label,
+  value,
+  onCommit,
+}: {
+  id: string;
+  label: string;
+  value: number | undefined;
+  onCommit: (value: number | undefined) => void;
+}) {
+  const [draft, setDraft] = useState(
+    value === undefined ? '' : String(value / 100),
+  );
+  return (
+    <>
+      <label htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        type="text"
+        inputMode="decimal"
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+        onBlur={() => {
+          const parsed = priceInput(draft);
+          setDraft(parsed === undefined ? '' : String(parsed / 100));
+          onCommit(parsed);
+        }}
+      />
+    </>
+  );
 }
 
 function isSort(value: string): value is Sort {
@@ -46,27 +81,19 @@ export function CatalogFiltersPanel({ filters, genres, update }: Props) {
         ))}
       </fieldset>
       <div>
-        <label htmlFor="min-price">Цена от, ₽</label>
-        <input
+        <PriceField
+          key={`min-${filters.minPrice}`}
           id="min-price"
-          type="number"
-          min="0"
-          step="0.01"
-          value={filters.minPrice === undefined ? '' : filters.minPrice / 100}
-          onChange={(event) =>
-            update({ minPrice: priceInput(event.target.value) })
-          }
+          label="Цена от, ₽"
+          value={filters.minPrice}
+          onCommit={(minPrice) => update({ minPrice })}
         />
-        <label htmlFor="max-price">Цена до, ₽</label>
-        <input
+        <PriceField
+          key={`max-${filters.maxPrice}`}
           id="max-price"
-          type="number"
-          min="0"
-          step="0.01"
-          value={filters.maxPrice === undefined ? '' : filters.maxPrice / 100}
-          onChange={(event) =>
-            update({ maxPrice: priceInput(event.target.value) })
-          }
+          label="Цена до, ₽"
+          value={filters.maxPrice}
+          onCommit={(maxPrice) => update({ maxPrice })}
         />
       </div>
       <label>

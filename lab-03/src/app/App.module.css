@@ -29,3 +29,13 @@
   outline: 3px solid #79512b;
   outline-offset: 2px;
 }
+
+.layout fieldset label {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.layout h1 {
+  overflow-wrap: anywhere;
+}

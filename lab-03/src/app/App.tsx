@@ -1,4 +1,5 @@
 import { Link, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
 import { CartProvider, useCart } from './CartProvider';
 import { CatalogPage } from '../presentation/pages/CatalogPage';
 import { ProductPage } from '../presentation/pages/ProductPage';
@@ -34,6 +35,9 @@ function Layout() {
 }
 
 function NotFound() {
+  useEffect(() => {
+    document.title = 'Страница не найдена — Полка';
+  }, []);
   return (
     <>
       <h1>Страница не найдена</h1>
