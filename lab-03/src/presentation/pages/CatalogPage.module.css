@@ -1,5 +1,33 @@
+.intro {
+  max-width: 42rem;
+  padding: 1.5rem 0 2rem;
+}
+.intro h1 {
+  margin: 0.5rem 0 1rem;
+}
+.intro > p:last-child,
+.heading p {
+  color: #a8b7c0;
+}
+.eyebrow {
+  margin: 0;
+  color: #65ffe0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+.heading {
+  margin: 2.5rem 0 1rem;
+}
+.heading h2 {
+  margin: 0;
+}
+.heading p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: 1rem;
 }

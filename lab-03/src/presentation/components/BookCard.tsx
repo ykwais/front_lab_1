@@ -9,23 +9,28 @@ export function BookCard({ book }: { book: Book }) {
   return (
     <article className={styles.card}>
       <div className={styles.cover} aria-hidden="true">
-        {book.title}
+        <span className={styles.coverGenre}>{book.genre}</span>
+        <span className={styles.coverTitle}>{book.title}</span>
+        <span className={styles.coverAuthor}>{book.author}</span>
       </div>
+      <p className={styles.genre}>{book.genre}</p>
       <h2>
         <Link to={`/product/${encodeURIComponent(book.id)}`}>{book.title}</Link>
       </h2>
-      <p>{book.author}</p>
-      <p>
+      <p className={styles.author}>{book.author}</p>
+      <p className={styles.price}>
         <strong>{formatPrice(book.price)}</strong>{' '}
         {book.oldPrice !== undefined && <del>{formatPrice(book.oldPrice)}</del>}
       </p>
-      <p>Рейтинг: {book.rating.toFixed(1)} / 5</p>
+      <p className={styles.rating}>
+        ★ {book.rating.toFixed(1)} <span>/ 5</span>
+      </p>
       {book.inStock ? (
         <button type="button" onClick={() => add(book.id, 1)}>
           В корзину
         </button>
       ) : (
-        <p>Нет в наличии</p>
+        <p className={styles.unavailable}>Нет в наличии</p>
       )}
     </article>
   );

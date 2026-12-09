@@ -15,9 +15,18 @@ function Layout() {
   return (
     <div className={styles.layout}>
       <header className={styles.header}>
-        <Link to="/">Полка</Link>
-        <Link to="/cart">Корзина: {count}</Link>
-        <Link to="/orders">История заказов</Link>
+        <Link className={styles.brand} to="/">
+          <span className={styles.brandMark} aria-hidden="true">
+            П
+          </span>
+          Полка
+        </Link>
+        <nav className={styles.navigation} aria-label="Основная навигация">
+          <Link to="/orders">История заказов</Link>
+          <Link to="/cart">
+            Корзина <span className={styles.count}>{count}</span>
+          </Link>
+        </nav>
       </header>
       <main>
         <Routes>

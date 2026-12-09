@@ -25,10 +25,19 @@ export function CatalogPage() {
   }
   return (
     <>
-      <h1>Каталог книг</h1>
+      <div className={styles.intro}>
+        <p className={styles.eyebrow}>КНИГИ ДЛЯ ВАШЕЙ ПОЛКИ</p>
+        <h1>Истории начинаются здесь.</h1>
+        <p>Классика, фантастика и книги, к которым хочется вернуться.</p>
+      </div>
       <CatalogFiltersPanel filters={filters} genres={genres} update={update} />
       {error && <p role="alert">{error}</p>}
-      <p aria-live="polite">Найдено книг: {results.length}</p>
+      <div className={styles.heading}>
+        <div>
+          <h2>Каталог книг</h2>
+          <p aria-live="polite">Найдено книг: {results.length}</p>
+        </div>
+      </div>
       {results.length === 0 ? (
         <div>
           <p>По вашему запросу книг не найдено.</p>

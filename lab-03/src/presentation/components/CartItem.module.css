@@ -3,8 +3,11 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 1px solid #d4c8b6;
-  padding: 1rem 0;
+  border: 1px solid #293b42;
+  border-radius: 1rem;
+  background: #10121b;
+  padding: 1rem;
+  margin-bottom: 1rem;
 }
 
 .item h2 {

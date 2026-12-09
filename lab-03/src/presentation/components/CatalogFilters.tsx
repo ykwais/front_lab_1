@@ -1,5 +1,6 @@
 import type { CatalogFilters, Sort } from '../../domain/catalog';
 import { useState } from 'react';
+import styles from './CatalogFilters.module.css';
 
 interface Props {
   filters: CatalogFilters;
@@ -53,7 +54,7 @@ function isSort(value: string): value is Sort {
 
 export function CatalogFiltersPanel({ filters, genres, update }: Props) {
   return (
-    <section aria-label="Фильтры каталога">
+    <section className={styles.filters} aria-label="Фильтры каталога">
       <label htmlFor="search">Поиск по названию или автору</label>
       <input
         id="search"
