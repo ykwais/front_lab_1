@@ -1,0 +1,15 @@
+.form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 32rem;
+  padding: 1.5rem;
+  border: 1px solid #293b42;
+  border-radius: 1rem;
+  background: #10121b;
+}
+
+.form input,
+.form textarea,
+.form button {
+  font: inherit;
+}

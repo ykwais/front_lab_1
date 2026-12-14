@@ -1,0 +1,55 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+  padding: 1.25rem;
+  border: 1px solid #293b42;
+  border-radius: 1rem;
+  background: #10121bd9;
+}
+.filters > label {
+  color: #c5d2d2;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.filters > input[type='search'] {
+  flex: 1 1 15rem;
+}
+.filters fieldset {
+  flex-basis: 100%;
+  margin: 0;
+}
+.filters legend {
+  color: #a8b7c0;
+  font-size: 0.8rem;
+}
+.filters > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.filters > div label {
+  color: #c5d2d2;
+  font-size: 0.85rem;
+}
+.filters > div input {
+  width: 7rem;
+}
+@media (max-width: 600px) {
+  .filters {
+    align-items: stretch;
+  }
+  .filters > input[type='search'] {
+    flex-basis: 100%;
+  }
+  .filters > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    width: 100%;
+  }
+  .filters > div input {
+    width: 100%;
+  }
+}

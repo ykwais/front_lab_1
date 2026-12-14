@@ -1,0 +1,487 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #F5F5F5;
+    --text-dark: #1A1A1A;
+    --text-light: #FFFFFF;
+    --accent: #20B2AA;
+    --gray-card: #E8E8E8;
+    --font-main: 'Georgia', serif;
+    --font-sans: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1296px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.img-placeholder {
+    background-color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 14px;
+}
+
+
+.header {
+    background-color: #222;
+    color: var(--text-light);
+    padding: 20px 0;
+}
+
+.header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__logo {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.header__nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+.header__nav a:hover {
+    color: var(--accent);
+}
+
+
+
+.hero {
+    display: flex;
+    gap: 24px;
+    margin-top: 60px;
+}
+
+.hero__main-img {
+    flex: 2;
+    aspect-ratio: 856 / 497;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.hero__main-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero__side {
+    width: 416px;
+    height: 224px;
+    angle: 0 deg;
+    opacity: 1;
+    gap: 16px;
+}
+
+
+.mini-card {
+    background-color: var(--gray-card);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 12px 20px 12px 12px;
+    gap: 16px;
+    flex: 1;
+}
+
+.mini-card__img {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.mini-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.mini-card__text {
+    flex: 1;
+    font-family: 'Fira Sans', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--text-dark);
+}
+
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 60px 0 30px;
+}
+
+.section-title {
+    font-family: var(--font-main);
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 40px;
+}
+
+.btn-calendar {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.afisha {
+    margin-top: 150px;
+}
+
+.event-card {
+    background-color: var(--gray-card);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    gap: 40px;
+}
+
+/* Дата слева */
+.event-card__date {
+    width: 79px;
+    height: 119px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-main);
+    flex-shrink: 0;
+}
+
+.event-card__date .day {
+    display: block;
+    font-size: 36px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.event-card__date .month {
+    font-size: 18px;
+    text-transform: lowercase;
+    margin-top: 4px;
+}
+
+
+.event-card__img {
+    width: 200px;
+    height: 130px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.event-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+.event-card__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.event-card__info h3 {
+    font-family: var(--font-main);
+    font-size: 22px;
+    font-weight: normal;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.event-card__info p {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 14px;
+    color: #555;
+    margin: 0;
+}
+
+.event-card__meta {
+    display: flex;
+    gap: 24px;
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 14px;
+    color: #777;
+    align-items: center;
+}
+
+
+.event-card__action {
+    flex-shrink: 0;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.3s;
+    white-space: nowrap;
+}
+
+.btn-primary:hover {
+    background-color: #1a938d;
+}
+
+
+.news-calendar {
+    display: flex;
+    gap: 24px;
+    margin-top: 136px;
+}
+
+
+.news {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    margin-right: 60px;
+}
+
+
+.news .section-header {
+    margin: 0;
+}
+
+.news-grid {
+    display: flex;
+    gap: 24px;
+}
+
+.news-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.news-item__img {
+    width: 100%;
+    aspect-ratio: 306 / 204;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.news-item__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.news-item h4 {
+    font-family: var(--font-main);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.news-item p {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #666;
+    margin: 0;
+}
+
+.side-banner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-left: 100px;
+    /*gap: 20px;*/
+}
+
+.banner-img {
+    width: 100%;
+    height: 300px;
+    background-color: #555;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+}
+
+.banner-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.calendar {
+    background-color: var(--gray-card);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+
+}
+
+.calendar h3 {
+    font-family: var(--font-main);
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.calendar__date__arrows {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-right: 100px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+    width: 100%;
+}
+
+.calendar-grid span {
+    background-color: var(--accent);
+    color: white;
+    padding: 8px 0;
+    border-radius: 3px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.calendar-arrows {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+
+}
+
+.calendar-arrows button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 3px;
+    cursor: pointer;
+    height: 40px;
+    width: 40px;
+}
+
+
+.announcements-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.announce-card {
+    background-color: var(--gray-card);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    gap: 15px;
+    display: flex;
+    flex-direction: row;
+}
+
+.announce-card__date {
+    background-color: var(--accent);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 60px;
+    display: flex;
+    flex-direction: column;
+}
+
+.announce-card__text {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+.footer {
+    background-color: #222;
+    color: var(--text-light);
+    margin-top: 80px;
+    padding: 60px 0 20px;
+}
+
+.footer__container {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.footer__col {
+    flex: 1;
+}
+
+.footer__col h4 {
+    margin-bottom: 15px;
+    font-family: var(--font-main);
+}
+
+.footer__col a, .footer__col p {
+    display: block;
+    color: #aaa;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.footer__bottom {
+    text-align: center;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+    color: #666;
+    font-size: 12px;
+}
