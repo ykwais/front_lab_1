@@ -1,4 +1,3 @@
-// Цены выражены в целых копейках.
 export interface Book {
   id: string;
   title: string;

@@ -17,9 +17,9 @@ function Layout() {
       <header className={styles.header}>
         <Link className={styles.brand} to="/">
           <span className={styles.brandMark} aria-hidden="true">
-            П
+            y
           </span>
-          Полка
+          ykwaishop
         </Link>
         <nav className={styles.navigation} aria-label="Основная навигация">
           <Link to="/orders">История заказов</Link>
@@ -45,7 +45,7 @@ function Layout() {
 
 function NotFound() {
   useEffect(() => {
-    document.title = 'Страница не найдена — Полка';
+    document.title = 'Страница не найдена — ykwaishop';
   }, []);
   return (
     <>

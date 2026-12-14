@@ -34,7 +34,7 @@ export function CartItem({ line, book, setQuantity, remove }: Props) {
       </div>
       <div>
         <label htmlFor={`quantity-${line.productId}`}>
-          Количество: {label}
+          Количество<span className={styles.visuallyHidden}>: {label}</span>
         </label>{' '}
         <select
           id={`quantity-${line.productId}`}

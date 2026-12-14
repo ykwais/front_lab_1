@@ -18,7 +18,7 @@ export function CatalogPage() {
   const results = filterBooks(books, filters);
   const { error } = useCart();
   useEffect(() => {
-    document.title = 'Каталог — Полка';
+    document.title = 'Каталог — ykwaishop';
   }, []);
   function update(changes: Partial<CatalogFilters>) {
     setParams(serializeCatalogParams({ ...filters, ...changes }));
@@ -26,7 +26,7 @@ export function CatalogPage() {
   return (
     <>
       <div className={styles.intro}>
-        <p className={styles.eyebrow}>КНИГИ ДЛЯ ВАШЕЙ ПОЛКИ</p>
+        <p className={styles.eyebrow}>КНИГИ ДЛЯ ВАШИХ ИСТОРИЙ</p>
         <h1>Истории начинаются здесь.</h1>
         <p>Классика, фантастика и книги, к которым хочется вернуться.</p>
       </div>

@@ -18,8 +18,8 @@ export function OrderPage() {
   const order = readOrders().find((item) => item.id === id);
   useEffect(() => {
     document.title = order
-      ? `Заказ ${order.id} — Полка`
-      : 'Заказ не найден — Полка';
+      ? `Заказ ${order.id} — ykwaishop`
+      : 'Заказ не найден — ykwaishop';
   }, [order]);
   if (!order)
     return (

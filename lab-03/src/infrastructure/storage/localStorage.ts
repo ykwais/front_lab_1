@@ -68,23 +68,31 @@ function readArray<T>(
   storage: Storage,
   key: string,
   guard: (value: unknown) => value is T,
+  validArray: (items: T[]) => boolean = () => true,
 ): T[] {
   const raw = storage.getItem(key);
   if (raw === null) return [];
+  let parsed: unknown;
   try {
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.every(guard) ? parsed : [];
+    parsed = JSON.parse(raw);
   } catch {
     return [];
   }
+  if (!Array.isArray(parsed) || !parsed.every(guard) || !validArray(parsed)) {
+    return [];
+  }
+  return parsed;
 }
 export class LocalCartRepository implements CartRepository {
   constructor(private readonly storage: Storage) {}
   read(): CartLine[] {
-    const lines = readArray(this.storage, CART_KEY, cartLine);
-    return new Set(lines.map((line) => line.productId)).size === lines.length
-      ? lines
-      : [];
+    return readArray(
+      this.storage,
+      CART_KEY,
+      cartLine,
+      (lines) =>
+        new Set(lines.map((line) => line.productId)).size === lines.length,
+    );
   }
   write(cart: readonly CartLine[]): void {
     this.storage.setItem(CART_KEY, JSON.stringify(cart));

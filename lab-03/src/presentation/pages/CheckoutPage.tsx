@@ -34,7 +34,7 @@ export function CheckoutPage() {
   const canCheckout = calculateCart(cart, books).canCheckout;
 
   useEffect(() => {
-    document.title = 'Оформление заказа — Полка';
+    document.title = 'Оформление заказа — ykwaishop';
   }, []);
 
   function submit(event: FormEvent<HTMLFormElement>) {

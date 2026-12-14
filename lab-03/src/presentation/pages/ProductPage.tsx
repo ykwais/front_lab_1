@@ -13,8 +13,8 @@ export function ProductPage() {
   const { add, error } = useCart();
   useEffect(() => {
     document.title = book
-      ? `${book.title} — Полка`
-      : 'Книга не найдена — Полка';
+      ? `${book.title} — ykwaishop`
+      : 'Книга не найдена — ykwaishop';
   }, [book]);
   if (!book)
     return (

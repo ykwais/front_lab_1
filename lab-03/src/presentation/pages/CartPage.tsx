@@ -11,7 +11,7 @@ export function CartPage() {
   const totals = calculateCart(cart, books);
 
   useEffect(() => {
-    document.title = 'Корзина — Полка';
+    document.title = 'Корзина — ykwaishop';
   }, []);
 
   return (

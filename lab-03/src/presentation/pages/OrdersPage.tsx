@@ -6,7 +6,7 @@ import { formatDate, readOrders } from '../orders';
 export function OrdersPage() {
   const orders = readOrders().slice().reverse();
   useEffect(() => {
-    document.title = 'История заказов — Полка';
+    document.title = 'История заказов — ykwaishop';
   }, []);
   return (
     <>

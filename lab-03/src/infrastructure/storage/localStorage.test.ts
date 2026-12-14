@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LocalCartRepository, LocalOrderRepository } from './localStorage';
+import type { Order } from '../../domain/models';
 
 class MemoryStorage implements Storage {
   private data = new Map<string, string>();
@@ -30,12 +31,38 @@ describe('локальное хранилище', () => {
   });
   it('считает некорректный JSON и неправильные данные пустым хранилищем', () => {
     const storage = new MemoryStorage();
-    storage.setItem('polka.cart', '{');
+    storage.setItem('ykwaishop.cart', '{');
     expect(new LocalCartRepository(storage).read()).toEqual([]);
-    storage.setItem('polka.cart', '[{"productId":"x","quantity":11}]');
+    storage.setItem('ykwaishop.cart', '[{"productId":"x","quantity":11}]');
     expect(new LocalCartRepository(storage).read()).toEqual([]);
-    storage.setItem('polka.orders', '[{"id":"bad"}]');
+    storage.setItem('ykwaishop.orders', '[{"id":"bad"}]');
     expect(new LocalOrderRepository(storage).read()).toEqual([]);
+  });
+  it('сохраняет и читает заказы', () => {
+    const storage = new MemoryStorage();
+    const orders: Order[] = [
+      {
+        id: '1',
+        createdAt: '2026-01-01T00:00:00.000Z',
+        customer: {
+          name: 'Анна',
+          email: 'a@example.ru',
+          phone: '+79991234567',
+          comment: '',
+          delivery: 'pickup',
+        },
+        lines: [
+          { title: 'Книга', author: 'Автор', unitPrice: 10000, quantity: 1 },
+        ],
+        total: 10000,
+      },
+    ];
+    const repository = new LocalOrderRepository(storage);
+    repository.write(orders);
+    expect(repository.read()).toEqual(orders);
+    expect(JSON.parse(storage.getItem('ykwaishop.orders') ?? 'null')).toEqual(
+      orders,
+    );
   });
   it('не скрывает ошибку записи', () => {
     class BrokenStorage extends MemoryStorage {

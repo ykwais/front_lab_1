@@ -1,2 +1,2 @@
-export const CART_KEY = 'polka.cart';
-export const ORDERS_KEY = 'polka.orders';
+export const CART_KEY = 'ykwaishop.cart';
+export const ORDERS_KEY = 'ykwaishop.orders';
